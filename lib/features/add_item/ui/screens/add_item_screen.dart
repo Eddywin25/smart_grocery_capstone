@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_grocery/shared/widgets/navigation_bar.dart';
 
 // Main Screen for Adding Grocery Items to Inventory
 class AddItemScreen extends StatelessWidget {
@@ -103,6 +104,11 @@ class AddItemScreen extends StatelessWidget {
           ],
         ),
       ),
+
+      // Navigation Bar
+      bottomNavigationBar:
+        const AppNavigationBar(currentIndex: 2),
+
     );
   }
 }

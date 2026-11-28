@@ -12,8 +12,17 @@ import 'package:smart_grocery/features/dashboard/ui/screens/dashboard_screen.dar
 // Router used for app navigation
 final router = GoRouter(
   initialLocation:
-      '/inventory', // Entry point route - Update to Home Dashboard Later
+    '/', // Entry point route
+    
   routes: [
+    // Route for Home Dashboard Screen
+    GoRoute(
+      path: '/',
+      builder: (context, state) {
+        return const DashboardScreen();
+      },
+    ),
+
     // Route for Inventory Screen
     GoRoute(
       path: '/inventory',

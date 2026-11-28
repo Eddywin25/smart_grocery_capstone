@@ -6,6 +6,7 @@ import 'package:smart_grocery/features/inventory/data/repos/food_history_repo.da
 import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:smart_grocery/shared/utilities/string_display_utility.dart';
 import 'package:smart_grocery/features/dashboard/ui/widgets/food_insights_card.dart';
+import 'package:smart_grocery/shared/widgets/navigation_bar.dart';
 
 
 // Dashboard screen
@@ -526,6 +527,11 @@ class _DashboardScreenState
         ],
       ),
     ),
+
+    // Navigation Bar
+    bottomNavigationBar:
+      const AppNavigationBar(currentIndex: 0),
+
   );
   }
 }

@@ -6,6 +6,7 @@ import '../widgets/inventory_item_card.dart';
 import '../widgets/inventory_search.dart';
 import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:smart_grocery/shared/utilities/string_display_utility.dart';
+import 'package:smart_grocery/shared/widgets/navigation_bar.dart';
 
 // Sorting options for the inventory screen
 enum SortOption {
@@ -90,20 +91,6 @@ class _InventoryScreenState
         title: const Text(
           'Grocery Inventory',
         ),
-
-        actions: [
-          IconButton(
-            onPressed: () {
-              context.push(
-                '/dashboard',
-              );
-            },
-
-            icon: const Icon(
-              Icons.dashboard,
-            ),
-          ),
-        ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,12 +325,10 @@ class _InventoryScreenState
         ],
       ),
 
-      // Add Item Button
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {context.push('/add-item');},
-        icon: const Icon(Icons.add),
-        label: const Text('Add Item'),
-      ),
+    // Navigation Bar
+    bottomNavigationBar:
+      const AppNavigationBar(currentIndex: 1),
+
     );
   }
 }
