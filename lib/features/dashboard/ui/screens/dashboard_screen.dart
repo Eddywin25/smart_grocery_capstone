@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:smart_grocery/features/dashboard/ui/widgets/stored_by_location_card.dart';
 import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider.dart';
 import 'package:smart_grocery/features/inventory/data/repos/food_history_repo.dart';
 import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
@@ -146,6 +147,50 @@ class _DashboardScreenState
   // Sort the list of discarded items to determine most consumed
   mostDiscarded.sort((item1, item2) => item2.value.compareTo(item1.value));
 
+
+  final fridgeCount = inventory.where(
+    (item) =>
+        item.location == StorageLocation.fridge,
+  ).length;
+
+  final fridgeExpiringSoon = inventory.where(
+    (item) =>
+        item.location ==
+            StorageLocation.fridge && item.expiresSoon,
+  ).length;
+
+  final freezerCount = inventory.where(
+    (item) =>
+        item.location == StorageLocation.freezer,
+  ).length;
+
+  final freezerExpiringSoon = inventory.where(
+    (item) =>
+        item.location ==
+            StorageLocation.freezer && item.expiresSoon,
+  ).length;
+
+  final pantryCount = inventory.where(
+    (item) =>
+        item.location == StorageLocation.pantry,
+  ).length;
+
+  final pantryExpiringSoon = inventory.where(
+    (item) =>
+        item.location ==
+            StorageLocation.pantry && item.expiresSoon,
+  ).length;
+
+  final counterCount = inventory.where(
+    (item) =>
+        item.location == StorageLocation.counter,
+  ).length;
+
+  final counterExpiringSoon = inventory.where(
+    (item) =>
+        item.location ==
+            StorageLocation.counter && item.expiresSoon,
+  ).length;
 
   // Display Dasbboard UI
   return Scaffold(
@@ -450,6 +495,34 @@ class _DashboardScreenState
             items: mostDiscarded,
             numDisplayedRankedItems: 3,
           ),
+
+          // Space
+          const SizedBox(height: 24),
+
+          // Stored By Location Header
+          const Text(
+            'Stored By Location',
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+
+          // Space
+          const SizedBox(height: 12),
+
+          // Tablular view of items per storage location
+          StoredByLocationCard(
+            fridgeCount: fridgeCount, 
+            fridgeExpiringSoon: fridgeExpiringSoon, 
+            freezerCount: freezerCount, 
+            freezerExpiringSoon: freezerExpiringSoon, 
+            pantryCount: pantryCount, 
+            pantryExpiringSoon: pantryExpiringSoon, 
+            counterCount: counterCount, 
+            counterExpiringSoon: counterExpiringSoon,
+          )
+
         ],
       ),
     ),
