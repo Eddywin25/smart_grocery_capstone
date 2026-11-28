@@ -4,6 +4,7 @@ import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider
 import 'package:smart_grocery/features/inventory/data/repos/food_history_repo.dart';
 import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:smart_grocery/shared/utilities/string_display_utility.dart';
+import 'package:smart_grocery/features/dashboard/ui/widgets/food_insights_card.dart';
 
 
 // Dashboard screen
@@ -21,9 +22,9 @@ class DashboardScreen extends ConsumerStatefulWidget {
 class _DashboardScreenState
   extends ConsumerState<DashboardScreen> {
 
-  static const int maxExpiringItemsShown = 3;
+  static const int maxExpiringItemsShown = 3; // Sets the max number of expiring items displayed
 
-  bool _showAllExpiringItems = false;
+  bool _showAllExpiringItems = false;  // Flag for displaying all expiring items
 
   @override
   Widget build(BuildContext context) {
@@ -38,10 +39,10 @@ class _DashboardScreenState
     (item) => item.expiresSoon,
   ).toList();
 
-  // Sort items
-  expiringItems.sort((a, b) => a.expiryDate.compareTo(b.expiryDate));
+  // Sort items by soonest expiry
+  expiringItems.sort((item1, item2) => item1.expiryDate.compareTo(item2.expiryDate));
 
-  // Show abreviated list of expiring items, or show
+  // Only show specified # of epxiring items
   final shownExpiringItems =
     _showAllExpiringItems
         ? expiringItems
@@ -64,13 +65,12 @@ class _DashboardScreenState
 
   // Load history repository
   final foodHistory =
-    FoodHistoryRepository()
-      .loadHistory();
+    FoodHistoryRepository().loadHistory();
+
+  // Set Map for consumed foods
+  final Map<String, int> consumedFoods = {};
 
   // Traverse through food history and determine consumed/finished items
-  final Map<String, int>
-      consumedFoods = {};
-
   for (final event in foodHistory) {
 
     if (
@@ -90,13 +90,14 @@ class _DashboardScreenState
   final mostConsumed = consumedFoods.entries.toList();
 
   // Sort the list of consumed items to determine most consumed
-  mostConsumed.sort((a, b) => b.value.compareTo(a.value));
+  mostConsumed.sort((item1, item2) => item2.value.compareTo(item1.value));
 
+
+
+  // Set Map for spoiled foods
+  final Map<String, int> spoiledFoods = {};
 
   // Traverse through food history and determine spoiled food items
-  final Map<String, int>
-      spoiledFoods = {};
-
   for (final event in foodHistory) {
 
     if (
@@ -116,13 +117,14 @@ class _DashboardScreenState
   final mostSpoiled = spoiledFoods.entries.toList();
 
   // Sort the list of spoiled items to determine most consumed
-  mostSpoiled.sort((a, b) => b.value.compareTo(a.value));
+  mostSpoiled.sort((item1, item2) => item2.value.compareTo(item1.value));
 
+
+
+  // Set Map for deleted/discarded food items
+  final Map<String, int> discardedFoods = {};
 
   // Traverse through food history and determine discarded food items
-  final Map<String, int>
-      discardedFoods = {};
-
   for (final event in foodHistory) {
 
     if (
@@ -142,9 +144,10 @@ class _DashboardScreenState
   final mostDiscarded = discardedFoods.entries.toList();
 
   // Sort the list of discarded items to determine most consumed
-  mostDiscarded.sort((a, b) => b.value.compareTo(a.value));
+  mostDiscarded.sort((item1, item2) => item2.value.compareTo(item1.value));
 
 
+  // Display Dasbboard UI
   return Scaffold(
     appBar: AppBar(
       title: const Text(
@@ -161,6 +164,7 @@ class _DashboardScreenState
 
         children: [
 
+          // Summary header
           const Text(
             'Inventory Summary',
             style: TextStyle(
@@ -170,10 +174,10 @@ class _DashboardScreenState
             ),
           ),
 
-          const SizedBox(
-            height: 16,
-          ),
+          // Space
+          const SizedBox(height: 16),
 
+          // Inventory summary highlights and stats
           Container(
             width: double.infinity,
 
@@ -291,6 +295,7 @@ class _DashboardScreenState
           // Space
           const SizedBox(height: 24),
 
+          // Expiring Soon Row
           Row(
             mainAxisAlignment:
                 MainAxisAlignment.spaceBetween,
@@ -307,7 +312,8 @@ class _DashboardScreenState
                 ),
               ),
 
-              // Display button to show all or show less items that are expiring soon
+              // Display button to show items that are expiring soon. 
+              //    Allows toggling showing all/less.
               if (expiringItems.length > maxExpiringItemsShown)
                 TextButton(
                   onPressed: () {
@@ -349,7 +355,7 @@ class _DashboardScreenState
                     padding: EdgeInsets.all(24),
                     child: Center(
                       child: Text(
-                        'No items are expiring within $maxExpiringItemsShown days!',
+                        'No items are expiring within $expiringSoonThresholdDays days!',
                       ),
                     ),
                   )
@@ -396,7 +402,7 @@ class _DashboardScreenState
           // Space
           const SizedBox(height: 24),
 
-          // Heading for Inventory Insights
+          // Heading for Food Insights
           const Text(
             'Food Insights',
             style: TextStyle(
@@ -406,236 +412,43 @@ class _DashboardScreenState
             ),
           ),
 
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: 400,
-            ),
-
-            child: Container(
-              decoration: BoxDecoration(
-              color: Colors.white,
-
-              borderRadius:
-                BorderRadius.circular(24),
-
-              border: Border.all(
-                color: Colors.grey.shade300,
-                width: 3,
-              ),
-              ),
-
-              child: Padding(
-                padding:
-                    const EdgeInsets.all(16),
-
-                child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
-
-                  children: [
-
-                    const Text(
-                      'Most Consumed',
-                      style: TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
-                      ),
-                    ),
-
-                    const SizedBox(
-                      height: 12,
-                    ),
-
-                    if (mostConsumed.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(16),
-
-                        child: Text(
-                          'No consumption history yet.\n\n'
-                          'Food items will populate here'
-                          ' as they are finished.'
-                        ),
-                      )
-                    else
-                      ...mostConsumed
-                          .take(3)
-                          .map(
-                        (food) {
-
-                          return ListTile(
-                            dense: true,
-
-                            title: Text(
-                              food.key,
-                            ),
-
-                            trailing: Text(
-                              '${food.value}',
-                            ),
-                          );
-                        },
-                      ),
-                  ],
-                ),
-              ),
-            ),
+          // Card for Most Consumed Food Rankings
+          FoodInsightCard(
+            title: 'Most Consumed', 
+            emptyMessage: 
+              'No consumption history yet.\n\n'
+              'Food items will populate here\n'
+              'as they are finished.',
+            items: mostConsumed,
+            numDisplayedRankedItems: 3,
           ),
 
+          // Space
           const SizedBox(height: 6),
 
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: 400,
-            ),
-
-            child: 
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-
-                  borderRadius:
-                      BorderRadius.circular(24),
-
-                  border: Border.all(
-                    color: Colors.grey.shade300,
-                    width: 3,
-                  ),
-                ),
-            
-                child: Padding(
-                  padding:
-                      const EdgeInsets.all(16),
-
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-
-                    children: [
-
-                      const Text(
-                        'Most Spoiled',
-                        style: TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(
-                        height: 12,
-                      ),
-
-                      if (mostSpoiled.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(16),
-
-                          child: Text(
-                            'No spoiled food history yet.\n\n'
-                            'Spoiled food items will populate here\n'
-                            'as they are marked as spoiled.'
-                          ),
-                        )
-                      else
-                        ...mostSpoiled
-                            .take(3)
-                            .map(
-                          (food) {
-
-                            return ListTile(
-                              dense: true,
-
-                              title: Text(
-                                food.key,
-                              ),
-
-                              trailing: Text(
-                                '${food.value}',
-                              ),
-                            );
-                          },
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+          // Card for Most Spoiled Food Rankings
+          FoodInsightCard(
+            title: 'Most Spoiled', 
+            emptyMessage: 
+              'No spoiled food history yet.\n\n'
+              'Spoiled food items will populate here\n'
+              'as they are marked as spoiled.',
+            items: mostSpoiled,
+            numDisplayedRankedItems: 3,
           ),
-      
 
+          // Space
           const SizedBox(height: 6),
 
-
-          ConstrainedBox(
-            constraints: const BoxConstraints(
-              minWidth: 400,
-            ),
-
-            child: 
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-
-                  borderRadius:
-                      BorderRadius.circular(24),
-
-                  border: Border.all(
-                    color: Colors.grey.shade300,
-                    width: 3,
-                  ),
-                ),
-                child: Padding(
-                  padding:
-                      const EdgeInsets.all(16),
-
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
-
-                    children: [
-
-                      const Text(
-                        'Most Unused',
-                        style: TextStyle(
-                          fontWeight:
-                              FontWeight.bold,
-                        ),
-                      ),
-
-                      const SizedBox(
-                        height: 12,
-                      ),
-
-                      if (mostDiscarded.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.all(16),
-
-                          child: Text(
-                            'No unused food history yet.\n\n'
-                            'Unused food items will populate here\n'
-                            'as they are deleted from inventory'
-                          ),
-                        )
-                      else
-                        ...mostDiscarded
-                            .take(3)
-                            .map(
-                          (food) {
-
-                            return ListTile(
-                              dense: true,
-
-                              title: Text(
-                                food.key,
-                              ),
-
-                              trailing: Text(
-                                '${food.value}',
-                              ),
-                            );
-                          },
-                        ),
-                    ],
-                  ),
-                ),
-              ),
+          // Card for Most Discarded/Unused Food Rankings
+          FoodInsightCard(
+            title: 'Most Unused', 
+            emptyMessage: 
+              'No unused food history yet.\n\n'
+              'Unused food items will populate here\n'
+              'as they are deleted from inventory.', 
+            items: mostDiscarded,
+            numDisplayedRankedItems: 3,
           ),
         ],
       ),
