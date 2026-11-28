@@ -36,3 +36,41 @@ The intended integration is to adapt the local `EdgeMlService` implementation to
 ## Not yet possible
 
 Until the final `.tflite` artifact and final evaluation results are available, tensor validation, inference tests, measured model size, and device performance cannot be honestly completed. The current branch therefore contains the label mapping and this integration contract only.
+
+
+## Findings from inspecting the current team PRs
+
+The following details were verified against PR #29's current head and PR #42's current head on November 28, 2026. Both PRs are still open and target `main`; their branches may change before merge.
+
+### Specific changes needed inside `EdgeMlService`
+
+- Replace the current 1,001-line ImageNet `labels.txt` contract with the exact 20-label JSON order in this branch. The current service's static `_canonicalProduceMap` is built around ImageNet and a different 25-item backend list. A 20-class model should use its own output-index labels directly; it must not pass through the ImageNet whitelist.
+- Validate that there is one input tensor with shape `[1, 224, 224, 3]`, one output tensor with shape `[1, 20]`, and exactly 20 labels before accepting inference results. Fail clearly if the exported model differs, rather than silently guessing.
+- The existing float-input path computes `(channel - 127.5) / 127.5`, which is consistent with MobileNetV2's usual `preprocess_input` scaling to [-1, 1]. Keep it only if the final model is exported with float32 input and the notebook confirms the same RGB channel order and image geometry.
+- The current quantized-input path sends raw RGB bytes for uint8 input. That is only correct for a model whose input quantization parameters make raw pixel values the expected representation. For a genuinely quantized tensor, inspect its scale and zero-point and quantize using those values.
+- The current quantized-output path divides uint8 outputs by 255. That is not generally valid for arbitrary TFLite quantization. Use the output tensor's scale and zero-point to dequantize, or use the float output directly when the model is float32.
+- The current helper center-crops to a square. The final preprocessing must match the training/validation pipeline exactly. If training stretches images to 224 × 224, use that; if training center-crops or aspect-preserving resizes, reproduce that exact behavior instead.
+- The current service invents fallback alternatives such as Banana/Apple when it has no runner-up labels. Do not fabricate alternatives for the 20-class model; return the actual next-highest model labels, or an empty list if none are valid.
+- The current `_inferCategory` uses a hand-written fruit/vegetable keyword list. Confirm the app's expected category values before changing it; class names and inventory categories are separate concepts.
+
+### Existing UI handoff
+
+PR #42 adds the add-item navigation and an `FoodRecognitionScreen`, but that screen is currently a placeholder. Once the team merges/reconciles the PRs, the intended UI connection is for that existing screen/flow to call PR #29's `RecognitionCoordinator.scanProduce(...)` and consume its `ProduceScanResult`. Do not create a second recognition screen or a second coordinator. Preserve the manual-entry route as the fallback when recognition cannot produce a usable result.
+
+### Coordinator behavior to preserve
+
+PR #29's coordinator already:
+- returns a confident local result without calling Gemini when ripeness analysis is not requested;
+- sends low-confidence local predictions to Gemini;
+- sends ripeness requests to Gemini; and
+- returns the local prediction marked for review if Gemini fails but local inference succeeded.
+
+The model adapter should supply a trustworthy score and label so these existing decisions remain meaningful. The coordinator's default threshold is 0.75 in the inspected code. The PR description mentions a 10-second timeout, but the coordinator method itself does not visibly wrap the Gemini call in a timeout; verify where that timeout is implemented before relying on it.
+
+### Integration sequence after PRs are reconciled
+
+1. Re-check the merged `main` versions of the service, coordinator, result model, and add-item screen; do not blindly patch the current PR heads.
+2. Add the final model asset and replace only the local model/label/preprocessing/output adapter.
+3. Connect the existing produce-recognition UI to the coordinator's existing entry point.
+4. Add focused tests for label-index mapping, tensor contract validation, preprocessing parity, high/low-confidence routing, and Gemini-offline fallback.
+5. Run Flutter analysis/tests and validate on Android hardware.
