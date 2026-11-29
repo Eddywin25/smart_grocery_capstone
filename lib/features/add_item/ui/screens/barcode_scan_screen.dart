@@ -83,10 +83,12 @@ class _BarcodeScanScreenState extends ConsumerState<BarcodeScanScreen> {
 
   void _scanAgain() => setState(() => _phase = _BarcodePhase.scanning);
 
-  void _save() {
+  Future<void> _save() async {
     final item = _form.buildItem();
     if (item == null) return;
-    ref.read(inventoryProvider.notifier).addItem(item);
+    // Wait for the Hive write so the item is on disk before leaving.
+    await ref.read(inventoryProvider.notifier).addItem(item);
+    if (!mounted) return;
     context.go('/inventory');
   }
 

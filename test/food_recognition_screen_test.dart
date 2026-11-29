@@ -12,6 +12,7 @@ import 'package:smart_grocery/services/recognition/recognition_coordinator.dart'
 import 'package:smart_grocery/services/recognition/recognition_providers.dart';
 
 import 'fakes/fake_recognition_services.dart';
+import 'helpers/hive_test_setup.dart';
 
 void main() {
   late FakeEdgeMlService fakeEdge;
@@ -19,7 +20,8 @@ void main() {
   late FakeImageCaptureService fakeCapture;
   late ProviderContainer container;
 
-  setUp(() {
+  setUp(() async {
+    await openTestInventoryBox();
     fakeEdge = FakeEdgeMlService()
       ..resultToReturn = const ProduceScanResult(
         itemName: 'Banana',
@@ -43,7 +45,10 @@ void main() {
     );
   });
 
-  tearDown(() => container.dispose());
+  tearDown(() async {
+    container.dispose();
+    await closeTestInventoryBox();
+  });
 
   Future<void> pumpScreen(WidgetTester tester) async {
     final router = GoRouter(

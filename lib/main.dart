@@ -6,9 +6,11 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 import 'firebase_options.dart';
 import 'services/auth/auth_service.dart';
+import 'features/inventory/domain/models/inventory_item.dart';
 import 'shared/routing/router.dart'; // Custom navigation/routes
 
 Future<void> main() async {
@@ -47,6 +49,30 @@ Future<void> main() async {
     ),
   );
 
+  // Local inventory storage (Hive).
+  await Hive.initFlutter();
+
+  Hive.registerAdapter(
+    InventoryItemAdapter(),
+  );
+
+  Hive.registerAdapter(
+    StorageLocationAdapter(),
+  );
+
+  Hive.registerAdapter(
+    PackageAdapter(),
+  );
+
+  Hive.registerAdapter(
+    FoodItemOutcomeAdapter(),
+  );
+ 
+  await Hive.openBox<InventoryItem>(
+    'inventory',
+  );
+
+  // Run App
   runApp(const ProviderScope(child: MyApp()));
 }
 

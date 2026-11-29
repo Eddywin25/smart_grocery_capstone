@@ -9,6 +9,7 @@ import 'package:smart_grocery/models/product_lookup_result.dart';
 import 'package:smart_grocery/services/barcode/barcode_lookup_service.dart';
 
 import 'fakes/fake_recognition_services.dart';
+import 'helpers/hive_test_setup.dart';
 
 void main() {
   late FakeBarcodeLookupService fakeLookup;
@@ -17,7 +18,8 @@ void main() {
   /// The code the fake camera "scans" when its button is tapped.
   var codeToScan = '3017620422003';
 
-  setUp(() {
+  setUp(() async {
+    await openTestInventoryBox();
     codeToScan = '3017620422003';
     fakeLookup = FakeBarcodeLookupService();
     container = ProviderContainer(
@@ -36,7 +38,10 @@ void main() {
     );
   });
 
-  tearDown(() => container.dispose());
+  tearDown(() async {
+    container.dispose();
+    await closeTestInventoryBox();
+  });
 
   Future<void> pumpScreen(WidgetTester tester) async {
     final router = GoRouter(
