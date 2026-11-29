@@ -83,32 +83,28 @@ class StoredByLocationCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       'Fridge',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       'Freezer',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       'Pantry',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       'Counter',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ],
@@ -126,8 +122,7 @@ class StoredByLocationCard extends StatelessWidget {
                     child: Text(
                       'Food Items',
                       style: TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
@@ -135,32 +130,28 @@ class StoredByLocationCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       '$fridgeCount',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$freezerCount',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$pantryCount',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$counterCount',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ],
@@ -179,8 +170,7 @@ class StoredByLocationCard extends StatelessWidget {
                     child: Text(
                       'Expiring Soon',
                       style: TextStyle(
-                        fontWeight:
-                            FontWeight.bold,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
@@ -188,32 +178,28 @@ class StoredByLocationCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       '$fridgeExpiringSoon',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$freezerExpiringSoon',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$pantryExpiringSoon',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
 
                   Expanded(
                     child: Text(
                       '$counterExpiringSoon',
-                      textAlign:
-                          TextAlign.center,
+                      textAlign: TextAlign.center,
                     ),
                   ),
                 ],

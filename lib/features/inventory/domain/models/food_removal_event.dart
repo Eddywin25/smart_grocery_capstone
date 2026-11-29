@@ -1,4 +1,4 @@
-import '../../domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:hive/hive.dart';
 part 'food_removal_event.g.dart';
 

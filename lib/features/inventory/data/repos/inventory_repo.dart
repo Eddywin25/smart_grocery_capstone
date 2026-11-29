@@ -1,5 +1,6 @@
 import 'package:hive/hive.dart';
-import '../../domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
+
 
 // Hive-interfacing repository to CRUD operations
 class InventoryRepository {

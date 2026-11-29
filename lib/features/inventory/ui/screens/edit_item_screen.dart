@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/inventory_provider.dart';
-import '../../domain/models/inventory_item.dart';
-import '../widgets/inventory_item_form.dart';
+import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_item_form.dart';
 
 // Edit Item Screen for editing grocery inventory item
 class EditItemScreen
@@ -32,9 +32,7 @@ class EditItemScreen
         // Start with existing item details
         initialItem: item,
 
-        // Title of save button
-        saveButtonName:
-            'Save Changes',
+        saveButtonName: 'Save Changes',
 
         // Update the item and return to previous screen
         onSave: (updatedItem) {

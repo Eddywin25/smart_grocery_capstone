@@ -448,16 +448,15 @@ class _DashboardScreenState
                             style: TextStyle(
                             color: Colors.red,
                             fontWeight: FontWeight.bold,
+                            fontSize: 13,
                           )
                         ),
                       );
                     },
 
                     separatorBuilder:
-                        (context, index) =>
-                            const Divider(
-                              height: 1,
-                            ),
+                      (context, index) =>
+                        const Divider(height: 1),
                   ),
             ),
           ),

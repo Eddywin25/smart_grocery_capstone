@@ -1,11 +1,11 @@
-import '../../domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:smart_grocery/features/inventory/data/repos/inventory_repo.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:smart_grocery/features/inventory/domain/models/food_removal_event.dart';
 import 'package:smart_grocery/features/inventory/data/repos/food_history_repo.dart';
 
-
+// Setting up provider for state management
 final inventoryProvider =
   NotifierProvider<
     InventoryNotifier,

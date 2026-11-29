@@ -1,6 +1,6 @@
 import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider.dart';
 import 'package:go_router/go_router.dart';
-import '../../domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
