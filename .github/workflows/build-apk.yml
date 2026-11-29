@@ -1,0 +1,48 @@
+name: Build release APK
+
+# Builds a release APK for graders on an x86-64 runner (Flutter can't build
+# Android release on ARM64 Linux). Run it from the Actions tab ("Run
+# workflow", once this file is on main), or push a tag named apk-* to build
+# any commit.
+#
+# Needs the repository secret APP_CHECK_DEBUG_TOKEN (a debug token registered
+# in Firebase Console -> App Check) so Gemini calls pass App Check on
+# emulators. The token ends up inside the APK, and this repo is public, so the
+# artifact is kept for one day only: download it and share it privately.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "apk-*"
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Build APK (arm64 + x86_64, so it runs on phones and emulators)
+        env:
+          APP_CHECK_DEBUG_TOKEN: ${{ secrets.APP_CHECK_DEBUG_TOKEN }}
+        run: |
+          if [ -z "$APP_CHECK_DEBUG_TOKEN" ]; then
+            echo "::error::Repository secret APP_CHECK_DEBUG_TOKEN is not set."
+            exit 1
+          fi
+          flutter build apk --release \
+            --dart-define=APP_CHECK_DEBUG_TOKEN="$APP_CHECK_DEBUG_TOKEN"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smart-grocery-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 1
