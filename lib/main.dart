@@ -19,10 +19,20 @@ Future<void> main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   debugPrint('✅ Firebase Core initialized!');
 
+  // A sideloaded APK on an emulator can't pass Play Integrity, so builds for
+  // graders pass a registered App Check debug token at build time:
+  //   flutter build apk --release --dart-define=APP_CHECK_DEBUG_TOKEN=<token>
+  // The token is never committed; delete it in the Firebase Console after
+  // grading. Without it, debug builds use a per-install debug token and
+  // release builds use Play Integrity, as before.
+  const demoAppCheckToken = String.fromEnvironment('APP_CHECK_DEBUG_TOKEN');
+
   // todo (milestone-3): Replace web ReCaptchaV3Provider key via
   // String.fromEnvironment before production web release.
   await FirebaseAppCheck.instance.activate(
-    providerAndroid: kDebugMode
+    providerAndroid: demoAppCheckToken.isNotEmpty
+        ? const AndroidDebugProvider(debugToken: demoAppCheckToken)
+        : kDebugMode
         ? const AndroidDebugProvider()
         : const AndroidPlayIntegrityProvider(),
     providerWeb: kDebugMode
