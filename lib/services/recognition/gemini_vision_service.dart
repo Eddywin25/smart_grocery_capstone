@@ -24,9 +24,10 @@ class GeminiVisionService {
       'confidence': Schema.number(
         description: 'Confidence score between 0.0 and 1.0.',
       ),
-      'ripeness': Schema.string(
-        description:
-            'Visual ripeness state: Unripe, Ripe, Very Ripe, or Overripe.',
+      // Must match the backend's allowed values (backend/functions/user_data.py).
+      'ripeness': Schema.enumString(
+        enumValues: ['Unripe', 'Ripe', 'Overripe'],
+        description: 'Visual ripeness state.',
         nullable: true,
       ),
       'estDaysUntilSpoil': Schema.integer(
