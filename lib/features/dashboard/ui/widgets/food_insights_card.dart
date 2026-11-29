@@ -23,8 +23,7 @@ class FoodInsightCard extends StatelessWidget {
     return ConstrainedBox(
 
       constraints: const BoxConstraints(
-        minWidth: 400,
-        maxWidth: 400,
+        maxWidth: 500,
       ),
 
       child:  Container(

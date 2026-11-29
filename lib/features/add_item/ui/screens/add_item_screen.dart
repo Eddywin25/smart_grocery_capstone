@@ -9,7 +9,7 @@ class AddItemScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add an item')),
+      appBar: AppBar(centerTitle: true, title: const Text('Add an Item')),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+//import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/inventory_provider.dart';
 import '../widgets/inventory_item_card.dart';
@@ -88,6 +88,7 @@ class _InventoryScreenState
     return Scaffold(
       // App Bar temporarily set to allow navigation to dashboard
       appBar: AppBar(
+        centerTitle: true,
         title: const Text(
           'Grocery Inventory',
         ),

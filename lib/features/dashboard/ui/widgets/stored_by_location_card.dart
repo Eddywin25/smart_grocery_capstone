@@ -32,8 +32,7 @@ class StoredByLocationCard extends StatelessWidget {
     return ConstrainedBox(
 
       constraints: const BoxConstraints(
-        minWidth: 400,
-        maxWidth: 400,
+        maxWidth: 500,
       ),
 
       child: Container(
@@ -60,7 +59,7 @@ class StoredByLocationCard extends StatelessWidget {
 
               // Table Title
               const Text(
-                'Stored By Location',
+                'Inventory Items per Location',
 
                 style: TextStyle(
                   fontWeight:

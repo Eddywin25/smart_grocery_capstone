@@ -105,56 +105,78 @@ class _InventoryItemFormState
               children: [
 
                 // Button for estimating expiry (Calls service)
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () {
-                      setState(() {
-                        selectedExpiryDate =
-                            expiryService.estimateExpiry(
-                              _nameController.text,
-                            );
-
-                        _displayExpiryField = true;
-                        _expiryError = false;
-                      });
-                    },
-                    child: const Text('Estimate Expiry'),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 250,
                   ),
+
+                  child: 
+                    SizedBox(
+                      width: double.infinity,
+
+                      child: 
+                        OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              selectedExpiryDate =
+                                  expiryService.estimateExpiry(
+                                    _nameController.text,
+                                  );
+
+                              _displayExpiryField = true;
+                              _expiryError = false;
+                            });
+                          },
+                          child: const Text('Estimate Expiry'),
+                        ),
+                    ),
                 ),
+                
 
                 // Space
                 const SizedBox(width: 12),
 
                 // Button for manually setting expiry
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () async {
-                      setState(() {_displayExpiryField = true;});
-
-                      // Store date picked in calendar
-                      final pickedDate = await showDatePicker(
-                        context: context,
-                        initialDate: selectedExpiryDate ?? DateTime.now(),
-                        firstDate: DateTime.now(),
-                        lastDate: DateTime.now().add(const Duration(days: 365)),
-                      );
-
-                      if (!mounted) {
-                        return;
-                      }
-
-                      if (pickedDate != null && mounted) {
-                        setState(() {
-                          selectedExpiryDate = pickedDate;
-                          _expiryError = false;
-                        });
-                      }
-                    },
-
-                    icon: const Icon(Icons.calendar_month),
-
-                    label: const Text('Set Expiry Date'),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 250,
                   ),
+
+                  child: 
+                    SizedBox(
+                      width: double.infinity,
+
+                      child: 
+                        OutlinedButton.icon(
+                          onPressed: () async {
+                            setState(() {_displayExpiryField = true;});
+
+                            // Store date picked in calendar
+                            final pickedDate = await showDatePicker(
+                              context: context,
+                              initialDate: selectedExpiryDate ?? DateTime.now(),
+                              firstDate: DateTime.now(),
+                              lastDate: DateTime.now().add(const Duration(days: 365)),
+                            );
+
+                            if (!mounted) {
+                              return;
+                            }
+
+                            if (pickedDate != null && mounted) {
+                              setState(() {
+                                selectedExpiryDate = pickedDate;
+                                _expiryError = false;
+                              });
+                            }
+                          },
+
+                          icon: const Icon(Icons.calendar_month),
+
+                          label: const Text('Set Expiry Date'),
+                      ),
+                
+                    ),
                 ),
               ],
             ),
@@ -257,8 +279,12 @@ class _InventoryItemFormState
 
             // Save button
             SizedBox(
-              width: double.infinity,
+              width: 150,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0D6F06),
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: () {
                   final quantity = int.tryParse(_quantityController.text.trim());
                   final trimmedName = _nameController.text.trim();

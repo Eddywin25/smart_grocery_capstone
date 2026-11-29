@@ -196,6 +196,7 @@ class _DashboardScreenState
   // Display Dasbboard UI
   return Scaffold(
     appBar: AppBar(
+      centerTitle: true,
       title: const Text(
         'Grocery Dashboard',
       ),
@@ -223,118 +224,126 @@ class _DashboardScreenState
           // Space
           const SizedBox(height: 16),
 
-          // Inventory summary highlights and stats
-          Container(
-            width: double.infinity,
+          ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: 700,
+          ),
 
-            padding: const EdgeInsets.all(24),
+          child:  
+            // Inventory summary highlights and stats
+            Container(
+              width: double.infinity,
 
-            decoration: BoxDecoration(
-              color: const Color(0xFF0D6F06), // Color(0xFF254F3D),
-              borderRadius: BorderRadius.circular(24),
-            ),
+              padding: const EdgeInsets.all(24),
 
-            // Inventory Overview Information
-            child: Row(
-              children: [
+              decoration: BoxDecoration(
+                color: const Color(0xFF0D6F06), // Color(0xFF254F3D),
+                borderRadius: BorderRadius.circular(24),
+              ),
 
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+              // Inventory Overview Information
+              child: Row(
+                children: [
 
-                    children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start,
 
-                      const Text(
-                        'YOUR KITCHEN',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 2,
+                      children: [
+
+                        const Text(
+                          'YOUR KITCHEN',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 2,
+                          ),
                         ),
-                      ),
 
-                      // Space
-                      const SizedBox(height: 16),
+                        // Space
+                        const SizedBox(height: 16),
 
-                      // Display Inventory Count
-                      Text(
-                        'You have $totalInventoryCount ${totalInventoryCount.itemReference()} currently',
-                        style: const TextStyle(
-                          fontSize: 28,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
+                        // Display Inventory Count
+                        Text(
+                          'You have $totalInventoryCount\n' 
+                          '${totalInventoryCount.itemReference()} currently',
+                          style: const TextStyle(
+                            fontSize: 28,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
-                      ),
 
-                      // Space
-                      const SizedBox(height: 12),
+                        // Space
+                        const SizedBox(height: 12),
 
-                      // Display number of items close to expiry
-                      Text(
-                        '$expiringSoonCount ${expiringSoonCount.itemReference()}'
-                        ' ${expiringSoonCount.needReference()} your attention',
-                        style: TextStyle(
-                          color: Colors.yellow.shade200,
-                          fontWeight: FontWeight.w700,
+                        // Display number of items close to expiry
+                        Text(
+                          '$expiringSoonCount ${expiringSoonCount.itemReference()}'
+                          ' ${expiringSoonCount.needReference()} your attention',
+                          style: TextStyle(
+                            color: Colors.yellow.shade200,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
 
-                // Space for Percent Freshness Radial Dial
-                SizedBox(
-                  width: 90,
-                  height: 90,
+                  // Space for Percent Freshness Radial Dial
+                  SizedBox(
+                    width: 90,
+                    height: 90,
 
-                  child: Stack(
-                    alignment: Alignment.center,
+                    child: Stack(
+                      alignment: Alignment.center,
 
-                    children: [
+                      children: [
 
-                      SizedBox(
-                        width: 90,
-                        height: 90,
+                        SizedBox(
+                          width: 90,
+                          height: 90,
 
-                        // Radial dial for % fresh food
-                        child: CircularProgressIndicator(
-                          value: percentFresh / 100,
-                          strokeWidth: 6,
-                          backgroundColor:Colors.white24,
-                          valueColor:
-                              AlwaysStoppedAnimation(
-                                Colors.yellow.shade400,
+                          // Radial dial for % fresh food
+                          child: CircularProgressIndicator(
+                            value: percentFresh / 100,
+                            strokeWidth: 6,
+                            backgroundColor:Colors.white24,
+                            valueColor:
+                                AlwaysStoppedAnimation(
+                                  Colors.yellow.shade400,
+                                ),
+                          ),
+                        ),
+
+                        // Display freshness percentages within radial dial
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '$percentFresh%',
+
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
                               ),
+                            ),
+
+                            const Text(
+                              'fresh',
+                              style: TextStyle(
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-
-                      // Display freshness percentages within radial dial
-                      Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '$percentFresh%',
-
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-
-                          const Text(
-                            'fresh',
-                            style: TextStyle(
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                )
-              ],
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           ),
 
@@ -380,69 +389,77 @@ class _DashboardScreenState
             ],
           ),
 
-          Container(
-            width: double.infinity,
+          ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: 500,
+          ),
 
-            decoration: BoxDecoration(
-              color: Colors.white,
+          child: 
 
-              borderRadius:
-                  BorderRadius.circular(24),
+            Container(
+              width: double.infinity,
 
-              border: Border.all(
-                color: Colors.grey.shade300,
-                width: 3,
+              decoration: BoxDecoration(
+                color: Colors.white,
+
+                borderRadius:
+                    BorderRadius.circular(24),
+
+                border: Border.all(
+                  color: Colors.grey.shade300,
+                  width: 3,
+                ),
               ),
-            ),
 
-            child: 
-              expiringItems.isEmpty
-                ? const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Center(
-                      child: Text(
-                        'No items are expiring within $expiringSoonThresholdDays days!',
-                      ),
-                    ),
-                  )
-                :
-                // List all items approaching expiry and days until expiry
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: shownExpiringItems.length,
-                  itemBuilder: (context, index) {
-                    final item = shownExpiringItems[index];
-
-                    return ListTile(
-                      title: Text(
-                        item.displayItemName,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
+              child: 
+                expiringItems.isEmpty
+                  ? const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Center(
+                        child: Text(
+                          'No items are expiring within $expiringSoonThresholdDays days!',
                         ),
                       ),
+                    )
+                  :
+                  // List all items approaching expiry and days until expiry
+                  ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: shownExpiringItems.length,
+                    itemBuilder: (context, index) {
+                      final item = shownExpiringItems[index];
 
-                      subtitle: Text(
-                        '${item.displayQuantPackage} in '
-                        '${item.displayItemLocation}',
-                      ),
-
-                      trailing: Text(
-                        item.expiryTime,
+                      return ListTile(
+                        title: Text(
+                          item.displayItemName,
                           style: TextStyle(
-                          color: Colors.red,
-                          fontWeight: FontWeight.bold,
-                        )
-                      ),
-                    );
-                  },
-
-                  separatorBuilder:
-                      (context, index) =>
-                          const Divider(
-                            height: 1,
+                            fontWeight: FontWeight.w600,
                           ),
-                ),
+                        ),
+
+                        subtitle: Text(
+                          '${item.displayQuantPackage} in '
+                          '${item.displayItemLocation}',
+                        ),
+
+                        trailing: Text(
+                          item.expiryTime,
+                            style: TextStyle(
+                            color: Colors.red,
+                            fontWeight: FontWeight.bold,
+                          )
+                        ),
+                      );
+                    },
+
+                    separatorBuilder:
+                        (context, index) =>
+                            const Divider(
+                              height: 1,
+                            ),
+                  ),
+            ),
           ),
 
           // Space
@@ -464,7 +481,7 @@ class _DashboardScreenState
             emptyMessage: 
               'No consumption history yet.\n\n'
               'Food items will populate here\n'
-              'as they are finished.',
+              'as items are finished.',
             items: mostConsumed,
             numDisplayedRankedItems: 3,
           ),
@@ -478,7 +495,7 @@ class _DashboardScreenState
             emptyMessage: 
               'No spoiled food history yet.\n\n'
               'Spoiled food items will populate here\n'
-              'as they are marked as spoiled.',
+              'as items are marked as spoiled.',
             items: mostSpoiled,
             numDisplayedRankedItems: 3,
           ),
@@ -492,7 +509,7 @@ class _DashboardScreenState
             emptyMessage: 
               'No unused food history yet.\n\n'
               'Unused food items will populate here\n'
-              'as they are deleted from inventory.', 
+              'as items are deleted from inventory.', 
             items: mostDiscarded,
             numDisplayedRankedItems: 3,
           ),
