@@ -15,11 +15,11 @@ The intended integration is to adapt the local `EdgeMlService` implementation to
 
 ## What must change when the final model is supplied
 
-2. **Labels** — load the 20 labels in `assets/ml/grocery_labels.json` in numeric output-index order. The order is part of the model contract; do not alphabetize it or map through the 1,001-class ImageNet list.
-3. **Tensor validation** — inspect the exported file before choosing the inference path. Verify input shape, output shape, tensor types, and quantization parameters. Expected training contract is input `[1, 224, 224, 3]`, output `[1, 20]`, RGB float32 with MobileNetV2 preprocessing.
-4. **Preprocessing parity** — PR #29 currently has a preprocessing helper that center-crops to a square and can prepare either uint8 or normalized float input. The training pipeline described for this model resizes images to 224 × 224 and applies MobileNetV2 preprocessing. Confirm the notebook's exact resize/crop behavior and match it exactly; do not assume center-cropping is equivalent.
-5. **Output interpretation** — return the winning label and its model score through the existing `ProduceScanResult` type. Preserve the team's `RecognitionCoordinator` confidence-routing and Gemini fallback behavior unless the team explicitly changes its agreed threshold.
-6. **User confirmation** — predictions remain suggestions for a single produce item. Keep the existing review/confirmation experience; do not turn the classifier into an object detector or claim it counts multiple items.
+1. **Labels** — load the 20 labels in `assets/ml/grocery_labels.json` in numeric output-index order. The order is part of the model contract; do not alphabetize it or map through the 1,001-class ImageNet list.
+2. **Tensor validation** — inspect the exported file before choosing the inference path. Verify input shape, output shape, tensor types, and quantization parameters. Expected training contract is input `[1, 224, 224, 3]`, output `[1, 20]`, RGB float32 with MobileNetV2 preprocessing.
+3. **Preprocessing parity** — PR #29 currently has a preprocessing helper that center-crops to a square and can prepare either uint8 or normalized float input. The training pipeline described for this model resizes images to 224 × 224 and applies MobileNetV2 preprocessing. Confirm the notebook's exact resize/crop behavior and match it exactly; do not assume center-cropping is equivalent.
+4. **Output interpretation** — return the winning label and its model score through the existing `ProduceScanResult` type. Preserve the team's `RecognitionCoordinator` confidence-routing and Gemini fallback behavior unless the team explicitly changes its agreed threshold.
+5. **User confirmation** — predictions remain suggestions for a single produce item. Keep the existing review/confirmation experience; do not turn the classifier into an object detector or claim it counts multiple items.
 
 ## Checks to run with the final artifact
 
@@ -32,9 +32,13 @@ The intended integration is to adapt the local `EdgeMlService` implementation to
 - Run Flutter analysis and tests, then test inference on a physical Android device.
 - Record model file size, accuracy, and end-to-end scan response time for the project report.
 
-## Not yet possible
+## Final model supplied — remaining validation
 
-Until the final `.tflite` artifact and final evaluation results are available, tensor validation, inference tests, measured model size, and device performance cannot be honestly completed. The current branch therefore contains the label mapping and this integration contract only.
+The final model files have now been supplied. The evaluation reports 83.22% accuracy, 0.7717 macro F1, and 0.8316 weighted F1 across 1,341 test images. The TFLite artifact is 8,988,336 bytes (8.57 MiB); the Keras source artifact is 9,922,425 bytes (9.46 MiB). The Keras configuration confirms a 224 × 224 × 3 input, MobileNetV2 feature extractor, and 20-unit softmax output.
+
+The weaker classes are Red-Grapefruit (F1 0.357), Plum (0.457), Mango (0.452), Lemon (0.556), Lime (0.561), and Orange (0.537). Orange/Red-Grapefruit and Lime/Mango confusions are visible in the supplied confusion matrix. Preserve confidence-based review and Gemini fallback; do not adjust the coordinator threshold solely from aggregate metrics.
+
+Still required before code integration: inspect the TFLite runtime tensors using a TFLite interpreter, confirm exact preprocessing against the final notebook, add the actual TFLite binary to the repository, and run interpreter/inference checks. On-device latency, memory/battery impact, and Android behavior remain unmeasured. The Keras file is not intended to be packaged in the mobile app.
 
 
 ## Findings from inspecting the current team PRs
