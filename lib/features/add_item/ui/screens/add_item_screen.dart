@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:smart_grocery/shared/widgets/navigation_bar.dart';
 
 // Main Screen for Adding Grocery Items to Inventory
 class AddItemScreen extends StatelessWidget {
@@ -8,7 +9,7 @@ class AddItemScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Add an item')),
+      appBar: AppBar(centerTitle: true, title: const Text('Add an Item')),
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -103,6 +104,11 @@ class AddItemScreen extends StatelessWidget {
           ],
         ),
       ),
+
+      // Navigation Bar
+      bottomNavigationBar:
+        const AppNavigationBar(currentIndex: 2),
+
     );
   }
 }

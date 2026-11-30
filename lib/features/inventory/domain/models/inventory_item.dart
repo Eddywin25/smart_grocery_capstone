@@ -4,6 +4,8 @@ part 'inventory_item.g.dart';
 
 // Inventory Item Model and Attributes (Interfaced with Hive)
 
+const int expiringSoonThresholdDays = 3;  // Threshold for soon expiry in Days
+
 // Possible storage locations
 @HiveType(typeId: 1)
 enum StorageLocation { 
@@ -141,7 +143,7 @@ class InventoryItem {
   }
   
   // Flag for determining if food expires soon
-  bool get expiresSoon => daysLeft <= 3;
+  bool get expiresSoon => daysLeft <= expiringSoonThresholdDays;
 
   // Message to indicate expiry time
   String get expiryTime {

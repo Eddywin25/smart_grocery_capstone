@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../inventory/ui/providers/inventory_provider.dart';
-import '../../../inventory/ui/widgets/inventory_item_form.dart';
+import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_item_form.dart';
 
 
 // Screen for Manually Entering Information to Add Grocery Item to Inventory
@@ -26,17 +26,17 @@ class ManuallyAddItemScreen
       ),
 
       body: InventoryItemForm(
-        // Title of save button
+
         saveButtonName: 'Save Item',
 
         // Save the item and go to inventory screen
         onSave: (item) {
 
           ref
-              .read(
-                inventoryProvider.notifier,
-              )
-              .addItem(item);
+            .read(
+              inventoryProvider.notifier,
+            )
+            .addItem(item);
 
           context.go('/inventory');
         },

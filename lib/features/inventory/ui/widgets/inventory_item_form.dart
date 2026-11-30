@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:smart_grocery/features/inventory/data/services/expiry_est_service.dart';
-import '../../domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:flutter/services.dart';
 
 
@@ -257,8 +257,12 @@ class _InventoryItemFormState
 
             // Save button
             SizedBox(
-              width: double.infinity,
+              width: 150,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0D6F06),
+                  foregroundColor: Colors.white,
+                ),
                 onPressed: () {
                   final quantity = int.tryParse(_quantityController.text.trim());
                   final trimmedName = _nameController.text.trim();

@@ -1,11 +1,12 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../providers/inventory_provider.dart';
-import '../widgets/inventory_item_card.dart';
-import '../widgets/inventory_search.dart';
 import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
 import 'package:smart_grocery/shared/utilities/string_display_utility.dart';
+import 'package:smart_grocery/shared/widgets/navigation_bar.dart';
+import 'package:smart_grocery/features/inventory/ui/providers/inventory_provider.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_item_card.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_search.dart';
+
 
 // Sorting options for the inventory screen
 enum SortOption {
@@ -85,7 +86,13 @@ class _InventoryScreenState
 
     // Establish page layout
     return Scaffold(
-      appBar: AppBar(title: const Text('Grocery Inventory')),
+      // App Bar temporarily set to allow navigation to dashboard
+      appBar: AppBar(
+        centerTitle: true,
+        title: const Text(
+          'Grocery Inventory',
+        ),
+      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -319,12 +326,10 @@ class _InventoryScreenState
         ],
       ),
 
-      // Add Item Button
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () {context.push('/add-item');},
-        icon: const Icon(Icons.add),
-        label: const Text('Add Item'),
-      ),
+    // Navigation Bar
+    bottomNavigationBar:
+      const AppNavigationBar(currentIndex: 1),
+
     );
   }
 }

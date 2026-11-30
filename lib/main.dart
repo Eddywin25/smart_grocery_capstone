@@ -8,14 +8,16 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'firebase_options.dart';
-import 'services/auth/auth_service.dart';
-import 'features/inventory/domain/models/inventory_item.dart';
-import 'shared/routing/router.dart'; // Custom navigation/routes
+import 'package:smart_grocery/firebase_options.dart';
+import 'package:smart_grocery/services/auth/auth_service.dart';
+import 'package:smart_grocery/shared/routing/router.dart';
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/domain/models/food_removal_event.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  // Set up Firebase (barcode lookup, Gemini and the backend API need it)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   debugPrint('✅ Firebase Core initialized!');
 
@@ -59,28 +61,17 @@ Future<void> main() async {
     ),
   );
 
-  // Local inventory storage (Hive).
+  // Set up Hive
   await Hive.initFlutter();
 
-  Hive.registerAdapter(
-    InventoryItemAdapter(),
-  );
+  Hive.registerAdapter(InventoryItemAdapter());
+  Hive.registerAdapter(StorageLocationAdapter());
+  Hive.registerAdapter(PackageAdapter());
+  Hive.registerAdapter(FoodItemOutcomeAdapter());
+  Hive.registerAdapter(FoodRemovalEventAdapter());
 
-  Hive.registerAdapter(
-    StorageLocationAdapter(),
-  );
-
-  Hive.registerAdapter(
-    PackageAdapter(),
-  );
-
-  Hive.registerAdapter(
-    FoodItemOutcomeAdapter(),
-  );
- 
-  await Hive.openBox<InventoryItem>(
-    'inventory',
-  );
+  await Hive.openBox<InventoryItem>('inventory');
+  await Hive.openBox<FoodRemovalEvent>('food_history');
 
   // Run App
   runApp(const ProviderScope(child: MyApp()));
@@ -93,11 +84,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Smart Grocery',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.green),
-        useMaterial3: true,
-      ),
       routerConfig: router, // Uses go_router for navigation
     );
   }
