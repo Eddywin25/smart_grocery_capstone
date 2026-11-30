@@ -1,4 +1,8 @@
+// Widget tests (inventory UI) and unit tests (recognition services).
+
 import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
@@ -7,6 +11,11 @@ import 'package:smart_grocery/services/recognition/barcode_scanner_service.dart'
 import 'package:smart_grocery/services/recognition/edge_ml_service.dart';
 import 'package:smart_grocery/services/recognition/gemini_vision_service.dart';
 import 'package:smart_grocery/services/recognition/recognition_coordinator.dart';
+
+import 'package:smart_grocery/features/inventory/domain/models/inventory_item.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_item_card.dart';
+import 'package:smart_grocery/features/inventory/ui/widgets/inventory_item_form.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class _FakeEdgeMlService extends EdgeMlService {
   ProduceScanResult? resultToReturn;
@@ -46,6 +55,133 @@ class _FakeGeminiVisionService extends GeminiVisionService {
 }
 
 void main() {
+  testWidgets(
+    'Test that inventory card displays item information',
+    (tester) async {
+      // Set Item Information
+      final item = InventoryItem(
+        id: '42',
+        name: 'Cheese',
+        quantity: 9,
+        location: StorageLocation.fridge,
+        purchaseDate: DateTime.now(),
+        expiryDate: DateTime.now().add(
+          const Duration(days: 20),
+        ),
+        packageType: Package.item,
+      );
+
+      // Create Inventory Item Card with Item
+      await tester.pumpWidget(
+        ProviderScope(
+          child: MaterialApp(
+            home: InventoryItemCard(
+              item: item,
+            ),
+          ),
+        ),
+      );
+
+      // Check name
+      expect(find.text('Cheese'), findsOneWidget);
+
+      // Check quantity/location
+      expect(
+        find.text(item.displayQuantLocation),
+        findsOneWidget,
+      );
+
+      // Check purchase date
+      expect(
+        find.text(item.displayPurchaseDate),
+        findsOneWidget,
+      );
+
+      // Check expiry date
+      expect(
+        find.text(item.displayExpiryDate),
+        findsOneWidget,
+      );
+    },
+  );
+
+
+  testWidgets(
+    'Test for Validation Error when adding item with no name',
+    (tester) async {
+
+      // Setting up item details form
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: InventoryItemForm(
+              saveButtonName: 'Save Item',
+              onSave: (_) {},
+            ),
+          ),
+        ),
+      );
+
+      // Save the item
+      await tester.tap(
+        find.text('Save Item'),
+      );
+
+      // Rebuild widget
+      await tester.pump();
+
+      // Check if item name validation message appears
+      expect(
+        find.text('Item name is required'),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'Ensure Estimate Expiry Button Returns Date',
+    (tester) async {
+
+      // Setting up item details form
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: InventoryItemForm(
+              saveButtonName: 'Save Item',
+              onSave: (_) {},
+            ),
+          ),
+        ),
+      );
+
+      // Enter a grocery item name
+      await tester.enterText(
+        find.byType(TextField).first,
+        'Pork Chop',
+      );
+
+      // Ensure date is initially unpopulated
+      expect(
+        find.textContaining('Expiry:'),
+        findsNothing,
+      );
+
+      // Tap Estimate Expiry button
+      await tester.tap(
+        find.text('Estimate Expiry'),
+      );
+
+      // Rebuild widget
+      await tester.pump();
+
+      // Check that expiry appears
+      expect(
+        find.textContaining('Expiry:'),
+        findsOneWidget,
+      );
+    },
+  );
+
   group('ProduceScanResult Serialization & Normalization', () {
     test(
       'normalizes N/A ripeness to null and computes needsReview from threshold',
