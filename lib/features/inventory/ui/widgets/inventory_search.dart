@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Search Bar for Grocery Inventory
 class InventorySearchBar extends StatelessWidget {

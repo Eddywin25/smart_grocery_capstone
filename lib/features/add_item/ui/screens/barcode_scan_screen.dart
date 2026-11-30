@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Screen for Barcode Scan with Camera
 //    Currently screen is placeholder and will utilize call to scanner
