@@ -92,10 +92,15 @@ class EdgeMlService {
 
     final interpreter = _interpreter!;
     final input = await preprocessImageForModel(rawImageBytes, _inputSize);
-    final probabilities = List<double>.filled(_classCount, 0.0);
-    final output = [probabilities];
+    final output = [List<double>.filled(_classCount, 0.0)];
 
     interpreter.run(input, output);
+
+    // tflite_flutter replaces output[0] with a new list instead of filling
+    // the one passed in, so read the scores back from `output` after run().
+    final probabilities = [
+      for (final value in output.first) (value as num).toDouble(),
+    ];
 
     final rankedIndices = List<int>.generate(_classCount, (index) => index)
       ..sort((a, b) => probabilities[b].compareTo(probabilities[a]));
