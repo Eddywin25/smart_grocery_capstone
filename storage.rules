@@ -1,0 +1,18 @@
+// =============================================================================
+// Cloud Storage security rules
+//
+// Only the backend (backend/functions, which uses admin access and skips these
+// rules) stores files: the misidentified produce photos. The app never reads or
+// writes Storage directly, so every request from the app is blocked.
+// Deploy with: firebase deploy --only storage
+// =============================================================================
+
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
